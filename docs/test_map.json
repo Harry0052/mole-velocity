@@ -1,0 +1,51 @@
+{
+	"title": "Mole Velocity",
+	"sweeps": [
+		{"label": "Shaft sweep (every pooled shaft and the challenge shaft, 600 m each, stock drill)", "file": "docs/shaft_report.txt", "prefixes": ["SHAFTS:"], "ok_pattern": "\\b0 failures"},
+		{"label": "Fuel reach (every seam of every shaft, from every column)", "file": "docs/shaft_report.txt", "prefixes": ["FUEL REACH:"], "ok_pattern": "at worst"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Tile destruction never double-awards.",
+			"tests": ["test_drill.gd::test_t01_tile_destruction_never_double_awards", "test_drill.gd::test_a_brittle_seam_cascades_and_reveals_its_fossil"],
+			"bot": ["the fern is found exactly once (T01)"]},
+		{"id": "T02", "text": "Replenishment clamps within range.",
+			"tests": ["test_drill.gd::test_t02_replenishment_clamps_within_range"],
+			"bot": ["the refill tops up the tank without overfilling it (T02)"]},
+		{"id": "T03", "text": "Spawn guarantees refill access.",
+			"tests": ["test_shaft.gd::test_t03_every_seam_has_fuel_within_reach", "test_shaft.gd::test_t03_the_reference_driller_never_runs_dry", "test_shaft.gd::test_no_dead_ends_and_the_easy_vein"],
+			"bot": ["touch-dug a whole stretch, down past the next seam", "steering by touch reached a fuel can on that seam (T03: refills within reach)"]},
+		{"id": "T04", "text": "Drill cannot clip solid blocks.",
+			"tests": ["test_drill.gd::test_t04_the_drill_cannot_clip_solid_blocks", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["it stands on the bedrock slab, which is untouched (T04)", "without breaking any bedrock"]},
+		{"id": "T05", "text": "Depth score cannot rise by idling.",
+			"tests": ["test_drill.gd::test_t05_depth_score_cannot_rise_by_idling", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["two seconds of standing still add no depth and no score (T05)"]},
+		{"id": "T06", "text": "Save after every finished run.",
+			"tests": ["test_progress.gd::test_t06_every_finished_run_is_saved_exactly_once", "test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"],
+			"bot": ["the finished dig is already in the save file on disk (T06)"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
+		{"case": "First tutorial", "bot": ["first dig starts in TUTORIAL state", "past the authored stretch the tutorial ends by itself", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-dig. A real call needs a device.", "bot": ["backgrounding the app pauses the dig"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the dig", "save is flushed on background", "resumed at the last seam"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A second tap on BOOST during a boost or its cooldown is refused and costs nothing; random presses are part of the stress test and the soak.", "tests": ["test_drill.gd::test_boost_costs_fuel_lasts_briefly_and_has_a_cooldown", "test_drill.gd::test_random_input_stress_keeps_every_invariant"], "bot": ["a second tap during the boost is refused and costs nothing"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A steering target outside the shaft is clamped to the wall column; the soak drags touches past the bottom edge of the screen.", "tests": ["test_drill.gd::test_t04_the_drill_cannot_clip_solid_blocks"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "tests": ["test_drill.gd::test_frame_rate_independence_30_vs_60_fps"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_progress.gd::test_sanitize_repairs_bad_save_data"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings"], "bot": ["confirming starts a fresh dig", "retry starts at the surface with a full tank and a cold drill"]},
+		{"case": "Completion twice in one frame", "tests": ["test_progress.gd::test_t06_every_finished_run_is_saved_exactly_once", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["the garage account is unchanged (nothing banked twice)"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: how steering by drag feels under a real thumb, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

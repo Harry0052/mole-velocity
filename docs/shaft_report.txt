@@ -1,0 +1,8 @@
+Mole Velocity - shaft sweep
+4.7.2-stable (official), 2026-11-26T01:51:20
+Every pooled shaft (40 seeds, plus the challenge shaft) is checked seam by seam for fuel within reach, then dug
+for 600 m by the reference driller with the stock drill - once straight for the fuel, once with detours for fossils.
+
+SHAFTS: 80 dug by the reference driller for 600 m each, 0 failures, lowest fuel seen 63 of 100, hottest 40%, 4.3 m a second, 450 ore and 5.5 fossils a dig, 20.8 fuel cans a dig
+FUEL REACH: 800 seams checked from every column; the nearest can on the next seam costs 23.2 fuel on average and 30.5 at worst (a can holds 40, a full tank 100)
+sweep 50 s

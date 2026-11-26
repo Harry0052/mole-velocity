@@ -1,0 +1,18 @@
+{
+	"_comment": "Collectibles and museum decorations. Gems are listed cheapest first (their position is their item number in the tile grid). value = score and ore credits. Backdrops unlock when the museum holds `need` fossils in total; they are never bought.",
+	"gems": [
+		{"id": "quartz", "name": "Quartz", "value": 5, "color": "E8F1F2", "shape": "diamond", "text": "Clear and common. Found from the topsoil down."},
+		{"id": "amber", "name": "Amber", "value": 12, "color": "DFA552", "shape": "drop", "text": "Ancient resin, warm as honey."},
+		{"id": "emerald", "name": "Emerald", "value": 30, "color": "3FD0A4", "shape": "hex", "text": "Green and precious. Starts in the clay beds."},
+		{"id": "ruby", "name": "Ruby", "value": 75, "color": "ED6555", "shape": "square", "text": "Only the deep basalt holds these."}
+	],
+	"fossils": [
+		{"id": "fern", "name": "Fern Frond", "text": "A leaf pressed into shale, every vein still showing. Found in brittle seams of the upper layers."},
+		{"id": "trilobite", "name": "Trilobite", "text": "An armoured sea creature from long before the dinosaurs. Found in brittle seams of the deep basalt."}
+	],
+	"backdrops": [
+		{"id": "back_earth", "name": "Earth Wall", "need": 0, "wall": "513B32", "trim": "DFA552", "text": "Plain packed earth."},
+		{"id": "back_emerald", "name": "Emerald Hall", "need": 2, "wall": "1F5E4E", "trim": "3FD0A4", "text": "Opens with 2 fossils in the museum."},
+		{"id": "back_night", "name": "Night Gallery", "need": 5, "wall": "241A2E", "trim": "ED6555", "text": "Opens with 5 fossils in the museum."}
+	]
+}

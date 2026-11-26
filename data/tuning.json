@@ -1,0 +1,32 @@
+{
+	"_comment": "All balance numbers for Mole Velocity. Units: cells (tiles) and seconds; one row is one metre. `work` is how much drilling a tile needs and the drill does `speed` work per second, so a soft tile takes 1/7 s and a hard one 4/7 s.",
+	"width": 20,
+	"tile_px": 36.0,
+	"min_view_columns": 10.8,
+	"start_column": 10,
+	"surface_rows": 3,
+	"drill": {"speed": 7.0, "boost_mult": 2.2, "boost_seconds": 0.8, "boost_cost": 10.0, "boost_cooldown": 0.35, "boost_hard_factor": 0.5},
+	"work": {"air": 0.35, "soft": 1.0, "medium": 2.0, "hard": 4.0, "brittle": 1.0, "hot": 2.0},
+	"fuel": {"max": 100.0, "drain_per_second": 3.5, "can": 40.0, "practice_floor": 30.0},
+	"heat": {"max": 100.0, "cool_per_second": 6.0, "hard_per_work": 4.0, "hot_tile": 28.0, "lava_per_second": 16.0, "boost_factor": 0.5, "warn": 0.75, "practice_cap": 0.8},
+	"cascade_ticks": 3,
+	"score": {"per_meter": 1, "fossil": 100},
+	"upgrades": {
+		"speed": {"name": "Drill Motor", "text": "Drills 8% faster per level.", "step": 0.08, "costs": [60, 140, 300, 600]},
+		"heat": {"name": "Heat Sink", "text": "+15 heat capacity per level.", "step": 15.0, "costs": [60, 140, 300, 600]}
+	},
+	"generator": {
+		"chunk_rows": 30,
+		"vein_medium": 0.3,
+		"vein_gem_chance": 0.05,
+		"bonus_fuel_chance": 0.5,
+		"bands": [
+			{"id": "topsoil", "name": "Topsoil", "from": 0, "medium": 0.28, "hard": 0.06, "solid": 0.0, "hot": 0.0, "lava_pools": 0, "gem_chance": 0.05, "gems": {"quartz": 0.75, "amber": 0.25}, "pocket_chance": 0.55, "fossil": "fern", "fossil_chance": 0.6},
+			{"id": "clay", "name": "Clay Beds", "from": 60, "medium": 0.38, "hard": 0.15, "solid": 0.06, "hot": 0.04, "lava_pools": 0, "gem_chance": 0.06, "gems": {"quartz": 0.2, "amber": 0.5, "emerald": 0.3}, "pocket_chance": 0.6, "fossil": "fern", "fossil_chance": 0.6},
+			{"id": "basalt", "name": "Deep Basalt", "from": 160, "medium": 0.38, "hard": 0.24, "solid": 0.09, "hot": 0.06, "lava_pools": 2, "gem_chance": 0.07, "gems": {"amber": 0.3, "emerald": 0.5, "ruby": 0.2}, "pocket_chance": 0.65, "fossil": "trilobite", "fossil_chance": 0.6}
+		]
+	},
+	"tutorial_end_row": 24,
+	"seed_pool": 40,
+	"challenge_seed": 7
+}

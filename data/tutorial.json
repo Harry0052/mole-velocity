@@ -1,0 +1,33 @@
+{
+	"_comment": "The first dig: an authored stretch that replaces the top of the first chunk. Each string is one row of 20 tiles starting at row `first_row`. Legend: . soft  m medium  h hard  # bedrock  b brittle  F brittle with the fern fossil  q soft with quartz  a medium with amber  f soft with a fuel can  _ air. It teaches, in order: steer round bedrock, pick up fuel, boost through hard rock into a brittle seam.",
+	"first_row": 3,
+	"rows": [
+		"....................",
+		"....................",
+		"..........q.........",
+		"....................",
+		"....................",
+		"......#########.....",
+		"......#########.....",
+		"....................",
+		"....q..........q....",
+		"....................",
+		"....................",
+		"..........f.........",
+		"....................",
+		"....................",
+		"hhhhhhhhhhhhhhhhhhhh",
+		"hhhhhhhhhhhhhhhhhhhh",
+		"...bbbbbbbbbbbbbb...",
+		"...bbbbbbbFbbbbbb...",
+		"....bbbbbbbbbbbb....",
+		"....................",
+		"....................",
+		".....a........a.....",
+		"....................",
+		"....................",
+		"....................",
+		"....................",
+		"...................."
+	]
+}
